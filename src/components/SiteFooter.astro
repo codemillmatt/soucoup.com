@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <nav aria-label="Elsewhere">
+    <a href="https://www.linkedin.com/in/msoucoup"><Icon name="linkedin" />LinkedIn</a>
+    <a href="https://github.com/codemillmatt"><Icon name="github" />GitHub</a>
+    <a href="/index.xml"><Icon name="rss" />RSS</a>
+  </nav>
+  <label hidden data-theme-picker>Theme
+    <select aria-label="Color theme">
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
+  <small>© {year} Matt Soucoup</small>
+</footer>

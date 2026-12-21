@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, formatDate, isoDate, postUrl, readingTime, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 3);
+---
+<BaseLayout title={post.data.title} description={post.data.description} bodyClass="page-page section-posts">
+  <article class="article-shell">
+    <header class="article-header">
+      <a class="back-link" href="/posts/">← All writing</a>
+      <h1>{post.data.title}</h1>
+      <p class="article-meta">
+        <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingTime(post)} min read</span>
+      </p>
+      {post.data.description && <p class="article-deck">{post.data.description}</p>}
+      {post.data.headerSketch && (
+        <img class="header-sketch" src={`/${post.data.headerSketch.replace(/^\//, '')}`} alt="" width="400" height="90" />
+      )}
+    </header>
+
+    {toc.length > 0 && (
+      <aside class="table-of-contents" aria-label="On this page">
+        <details>
+          <summary>On this page</summary>
+          <nav id="TableOfContents">
+            <ul>
+              {toc.map((heading) => (
+                <li class={`toc-depth-${heading.depth}`}><a href={`#${heading.slug}`}>{heading.text}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+      </aside>
+    )}
+
+    <div class="article-body">
+      <Content />
+    </div>
+
+    <footer class="article-footer">
+      {post.data.tags.length > 0 && <p aria-label="Topics">{post.data.tags.join(' · ')}</p>}
+    </footer>
+    {(newer || older) && (
+      <nav class="post-navigation" aria-label="More writing">
+        {newer && (
+          <a href={postUrl(newer)}><span aria-hidden="true">←</span><span class="visually-hidden">Newer post:</span> {newer.data.title}</a>
+        )}
+        {older && (
+          <a href={postUrl(older)}><span class="visually-hidden">Older post:</span>{older.data.title} <span aria-hidden="true">→</span></a>
+        )}
+      </nav>
+    )}
+  </article>
+</BaseLayout>

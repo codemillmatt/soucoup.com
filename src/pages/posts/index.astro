@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostRow from '../../components/PostRow.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+<BaseLayout title="Writing" description="Big-picture questions and hands-on work, filed where you can find them again." bodyClass="page-section section-posts">
+  <section class="page-intro">
+    <h1>Writing</h1>
+    <p>Big-picture questions and hands-on work, filed where you can find them again.</p>
+  </section>
+  {posts.length > 0 ? (
+    <ol class="entry-list listing">
+      {posts.map((post) => <PostRow post={post} />)}
+    </ol>
+  ) : (
+    <p class="empty-note">No notes here yet. The page is ready when the writing is.</p>
+  )}
+</BaseLayout>

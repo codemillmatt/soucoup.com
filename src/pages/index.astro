@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostRow from '../components/PostRow.astro';
+import { getPosts, formatDate, hasMore, isoDate, postUrl, readingTime, summary } from '../lib/posts';
+
+const posts = await getPosts();
+const [latest, ...earlier] = posts;
+---
+<BaseLayout bodyClass="page-home">
+  {latest ? (
+    <article>
+      <header>
+        <h1><a class="title-link" href={postUrl(latest)}>{latest.data.title}</a></h1>
+        <p class="article-meta">
+          <time datetime={isoDate(latest.data.date)}>{formatDate(latest.data.date)}</time> · {readingTime(latest)} min read
+        </p>
+      </header>
+      <div class="article-body"><p>{summary(latest)}</p></div>
+      {hasMore(latest) && <a href={postUrl(latest)}>Continue reading <span aria-hidden="true">→</span></a>}
+    </article>
+  ) : (
+    <>
+      <h1>Writing</h1>
+      <p>No posts yet.</p>
+    </>
+  )}
+  {earlier.length > 0 && (
+    <section class="earlier">
+      <h2>Earlier posts</h2>
+      <ol class="entry-list">
+        {earlier.slice(0, 4).map((post) => <PostRow post={post} />)}
+      </ol>
+      <a href="/posts/">Writing archive</a>
+    </section>
+  )}
+</BaseLayout>

@@ -1,6 +1,10 @@
-# Hugo build artifacts
-public/
-resources/_gen/
+# Astro build output and caches
+dist/
+.astro/
+node_modules/
+
+# Cloudflare Wrangler local state
+.wrangler/
 
 # OS files
 .DS_Store
@@ -12,6 +16,3 @@ Thumbs.db
 *~
 .idea/
 .vscode/
-
-# Hugo lock file
-.hugo_build.lock
