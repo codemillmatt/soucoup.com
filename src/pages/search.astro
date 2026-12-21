@@ -1,16 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Search" description="Search Matt Soucoup’s essays and code." bodyClass="page-page">
+<BaseLayout title="Search" description="Search Matt Soucoup’s writing.">
   <section class="page-intro">
-    <h1>Search</h1>
-    <p>Find an idea, a code sample, or the thing you almost remember reading.</p>
+    <h1 class="page-title">Search</h1>
+    <p>Find an idea, or the thing you almost remember reading.</p>
   </section>
   <section class="search-panel" data-site-search data-index-url="/index.json">
     <form role="search" data-search-form>
       <label for="site-search-input">Search writing</label>
       <div class="search-controls">
-        <input id="site-search-input" name="q" type="search" autocomplete="off" placeholder="Try “.NET” or “agents”" />
+        <input id="site-search-input" name="q" type="search" autocomplete="off" placeholder="Try “teams” or “agents”" />
         <button type="submit">Search</button>
       </div>
     </form>

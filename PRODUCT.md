@@ -23,16 +23,16 @@ A working developer advocate's view on **the developer's place in an agentic, AI
 
 ## Operating Context
 
-- Hugo static site, deployed to GitHub Pages via GitHub Actions (`.github/workflows/hugo.yml`) when changes merge to `main`.
-- Posts are Markdown files in `content/posts/`, written and published through pull requests.
+- Astro static site, deployed to Cloudflare (Workers static assets via Workers Builds) when changes merge to `main`.
+- Posts are Markdown files in `src/content/posts/`, written and published through pull requests.
 - Content mixes long-form essays with technical posts containing substantial code (C# first, plus other languages).
 - Readers come from conference talks, search, social shares, and RSS.
 
 ## Capabilities and Constraints
 
-- Current pages: home (brand, proof, recent writing), posts archive, about, subscribe, search (Hugo JSON index), and RSS.
-- The PaperMod and Terminal theme submodules remain registered but are inactive; the live site uses custom Hugo templates in `layouts/` and static assets in `static/`.
-- Newsletter planned through Buttondown; not yet connected (`content/subscribe.md`).
+- Current pages: home (brand, proof, recent writing), posts archive, about, subscribe, search (JSON index), topic pages, and RSS.
+- Templates live in `src/layouts` and `src/components`; the look is in `src/styles/theme.css` (Sidebar design, Dec 2026).
+- Newsletter planned through Buttondown; not yet connected (`src/pages/subscribe.md`).
 - Code highlighting, copy buttons, reading time, and table of contents are needed for technical posts.
 - **Undecided:** portfolio structure (separate talks/courses/projects pages vs. a single page), newsletter launch timing, comments, and analytics.
 

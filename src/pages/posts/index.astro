@@ -4,17 +4,18 @@ import PostRow from '../../components/PostRow.astro';
 import { getPosts } from '../../lib/posts';
 
 const posts = await getPosts();
+const intro = 'Commentary, management and AI, filed where you can find them again.';
 ---
-<BaseLayout title="Writing" description="Big-picture questions and hands-on work, filed where you can find them again." bodyClass="page-section section-posts">
+<BaseLayout title="Writing" description={intro}>
   <section class="page-intro">
-    <h1>Writing</h1>
-    <p>Big-picture questions and hands-on work, filed where you can find them again.</p>
+    <h1 class="page-title">Writing</h1>
+    <p>{intro}</p>
   </section>
   {posts.length > 0 ? (
-    <ol class="entry-list listing">
+    <ol class="entry-list">
       {posts.map((post) => <PostRow post={post} />)}
     </ol>
   ) : (
-    <p class="empty-note">No notes here yet. The page is ready when the writing is.</p>
+    <p class="empty-note">No posts yet.</p>
   )}
 </BaseLayout>

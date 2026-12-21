@@ -1,17 +1,17 @@
 ---
-import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/theme.css';
+import Sidebar from '../components/Sidebar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title?: string;
   description?: string;
-  bodyClass?: string;
 }
 
 const siteTitle = 'Matt Soucoup';
 const siteDescription =
-  "Matt Soucoup on the developer's place in an agentic coding future, with practical .NET and C#.";
-const { title, description, bodyClass } = Astro.props;
+  'Matt Soucoup on technology, how teams work, and what AI is changing.';
+const { title, description } = Astro.props;
 const pageTitle = title ? `${title} · ${siteTitle}` : `${siteTitle} · Writing`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -30,19 +30,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
     <title>{pageTitle}</title>
     <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title ?? siteTitle} />
+    <meta property="og:description" content={description ?? siteDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
     <link rel="alternate" type="application/rss+xml" title={`${siteTitle} RSS`} href="/index.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/css/site.css" />
     <script is:inline src="/js/site.js" defer></script>
   </head>
-  <body class={bodyClass}>
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
-    <main id="main">
-      <slot />
-    </main>
-    <SiteFooter />
+    <div class="shell">
+      <Sidebar />
+      <div class="content">
+        <main id="main">
+          <slot />
+        </main>
+        <SiteFooter />
+      </div>
+    </div>
     <slot name="scripts" />
   </body>
 </html>

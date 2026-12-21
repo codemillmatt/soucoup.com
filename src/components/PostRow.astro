@@ -1,21 +1,22 @@
 ---
-import { formatDate, isoDate, postUrl, readingTime, summary, type Post } from '../lib/posts';
+import { deck, formatDate, isoDate, postUrl, topicUrl, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
 }
 const { post } = Astro.props;
-const text = summary(post);
 ---
-<li class="entry-row">
-  <article>
-    <p class="entry-meta">
-      <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-      <span aria-hidden="true">·</span>
-      <span>{readingTime(post)} min read</span>
-    </p>
-    <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
-    <p class="entry-summary">{text.length > 220 ? `${text.slice(0, 219)}…` : text}</p>
-    {post.data.tags.length > 0 && <p class="entry-tags">{post.data.tags.join(' · ')}</p>}
+<li>
+  <article class="entry">
+    <p class="entry-date"><time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time></p>
+    <div class="entry-body">
+      <h3 class="entry-title"><a href={postUrl(post)}>{post.data.title}</a></h3>
+      <p class="entry-deck">{deck(post)}</p>
+      {post.data.tags.length > 0 && (
+        <p class="entry-tags">
+          {post.data.tags.map((tag) => <a href={topicUrl(tag)}>{tag}</a>)}
+        </p>
+      )}
+    </div>
   </article>
 </li>

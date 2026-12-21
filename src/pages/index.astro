@@ -1,36 +1,38 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostRow from '../components/PostRow.astro';
-import { getPosts, formatDate, hasMore, isoDate, postUrl, readingTime, summary } from '../lib/posts';
+import { getPosts, deck, formatDate, hasMore, isoDate, postUrl, readingTime, topicUrl } from '../lib/posts';
 
 const posts = await getPosts();
 const [latest, ...earlier] = posts;
 ---
-<BaseLayout bodyClass="page-home">
+<BaseLayout>
   {latest ? (
-    <article>
-      <header>
-        <h1><a class="title-link" href={postUrl(latest)}>{latest.data.title}</a></h1>
-        <p class="article-meta">
+    <>
+      <h2 class="label">Latest</h2>
+      <article class="lead">
+        <h1 class="lead-title"><a href={postUrl(latest)}>{latest.data.title}</a></h1>
+        <p class="lead-deck">{deck(latest)}</p>
+        <p class="meta">
+          {latest.data.tags[0] && <><a class="tag-link" href={topicUrl(latest.data.tags[0])}>{latest.data.tags[0]}</a> · </>}
           <time datetime={isoDate(latest.data.date)}>{formatDate(latest.data.date)}</time> · {readingTime(latest)} min read
         </p>
-      </header>
-      <div class="article-body"><p>{summary(latest)}</p></div>
-      {hasMore(latest) && <a href={postUrl(latest)}>Continue reading <span aria-hidden="true">→</span></a>}
-    </article>
-  ) : (
-    <>
-      <h1>Writing</h1>
-      <p>No posts yet.</p>
+        {hasMore(latest) && <a class="continue" href={postUrl(latest)}>Read the post <span aria-hidden="true">→</span></a>}
+      </article>
     </>
+  ) : (
+    <section class="page-intro">
+      <h1 class="page-title">Writing</h1>
+      <p>No posts yet.</p>
+    </section>
   )}
   {earlier.length > 0 && (
-    <section class="earlier">
-      <h2>Earlier posts</h2>
+    <section>
+      <h2 class="label section-label">Earlier</h2>
       <ol class="entry-list">
-        {earlier.slice(0, 4).map((post) => <PostRow post={post} />)}
+        {earlier.slice(0, 8).map((post) => <PostRow post={post} />)}
       </ol>
-      <a href="/posts/">Writing archive</a>
+      {earlier.length > 8 && <p><a class="inline-link" href="/posts/">All writing</a></p>}
     </section>
   )}
 </BaseLayout>

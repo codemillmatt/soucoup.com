@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Matt Soucoup',
     description:
-      "Matt Soucoup on the developer's place in an agentic coding future, with practical .NET and C#.",
+      "Matt Soucoup on technology, how teams work, and what AI is changing.",
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,
