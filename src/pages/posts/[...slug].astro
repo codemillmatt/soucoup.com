@@ -1,36 +1,45 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import SubscribeBand from '../../components/SubscribeBand.astro';
+import { site } from '../../site';
 import { getPosts, formatDate, isoDate, postUrl, readingTime, topicUrl, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post, index) => ({
+  return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+    props: { post, others: posts.filter((other) => other.id !== post.id).slice(0, 2) },
   }));
 }
 
 interface Props {
   post: Post;
-  newer?: Post;
-  older?: Post;
+  others: Post[];
 }
 
-const { post, newer, older } = Astro.props;
+const { post, others } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 3);
-const [firstTag, ...otherTags] = post.data.tags;
+const tag = post.data.tags[0];
 ---
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article class="article">
     <header>
-      {firstTag && <a class="kicker" href={topicUrl(firstTag)}>{firstTag}</a>}
+      <div class="article-meta-top">
+        {tag && <a class="chip" href={topicUrl(tag)}>{tag}</a>}
+        <span><time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time> · {readingTime(post)} min read</span>
+      </div>
       <h1 class="article-title">{post.data.title}</h1>
       {post.data.description && <p class="article-deck">{post.data.description}</p>}
-      <p class="article-meta">
-        <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time> · {readingTime(post)} min read
-      </p>
+      <div class="byline">
+        <Photo size="small" />
+        <div>
+          <p class="byline-name">{site.name}</p>
+          <p class="byline-note">{site.byline}</p>
+        </div>
+      </div>
       {post.data.headerSketch && (
         <img class="header-sketch" src={`/${post.data.headerSketch.replace(/^\//, '')}`} alt="" width="400" height="90" />
       )}
@@ -51,22 +60,35 @@ const [firstTag, ...otherTags] = post.data.tags;
       <Content />
     </div>
 
-    {otherTags.length > 0 && (
-      <footer class="article-footer">
-        <p class="entry-tags">
-          {post.data.tags.map((tag) => <a href={topicUrl(tag)}>{tag}</a>)}
-        </p>
-      </footer>
+    {post.data.tags.length > 1 && (
+      <p class="article-tags" aria-label="Topics">
+        {post.data.tags.map((t) => <a class="chip" href={topicUrl(t)}>{t}</a>)}
+      </p>
     )}
-    {(newer || older) && (
-      <nav class="post-navigation" aria-label="More writing">
-        {newer ? (
-          <a href={postUrl(newer)}><span aria-hidden="true">←</span><span class="visually-hidden">Newer post:</span> {newer.data.title}</a>
-        ) : <span />}
-        {older && (
-          <a href={postUrl(older)}><span class="visually-hidden">Older post:</span>{older.data.title} <span aria-hidden="true">→</span></a>
-        )}
-      </nav>
+
+    <section class="author-box">
+      <Photo size="medium" />
+      <div class="author-box-copy">
+        <p class="author-box-name">{site.name}</p>
+        <p class="author-box-note">{site.byline}.</p>
+        <p class="author-box-links"><a href="/about/">About me</a> · <a href="/talks-and-courses/">Talks &amp; courses</a></p>
+      </div>
+    </section>
+
+    <div class="after-article"><SubscribeBand /></div>
+
+    {others.length > 0 && (
+      <section class="keep-reading">
+        <h2>Keep reading</h2>
+        <ul>
+          {others.map((other) => (
+            <li>
+              <a href={postUrl(other)}>{other.data.title}</a>
+              <p>{other.data.tags[0] ? `${other.data.tags[0]} · ` : ''}{formatDate(other.data.date)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     )}
   </article>
 </BaseLayout>

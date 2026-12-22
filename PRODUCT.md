@@ -31,7 +31,7 @@ A working developer advocate's view on **the developer's place in an agentic, AI
 ## Capabilities and Constraints
 
 - Current pages: home (brand, proof, recent writing), posts archive, about, subscribe, search (JSON index), topic pages, and RSS.
-- Templates live in `src/layouts` and `src/components`; the look is in `src/styles/theme.css` (Sidebar design, Dec 2026).
+- Templates live in `src/layouts` and `src/components`; the look is in `src/styles/theme.css` (Signature design with Pop Navy colors, Dec 2026); site-wide settings in `src/site.ts`.
 - Newsletter planned through Buttondown; not yet connected (`src/pages/subscribe.md`).
 - Code highlighting, copy buttons, reading time, and table of contents are needed for technical posts.
 - **Undecided:** portfolio structure (separate talks/courses/projects pages vs. a single page), newsletter launch timing, comments, and analytics.

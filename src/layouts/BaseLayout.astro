@@ -1,18 +1,16 @@
 ---
 import '../styles/theme.css';
-import Sidebar from '../components/Sidebar.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../site';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const siteTitle = 'Matt Soucoup';
-const siteDescription =
-  'Matt Soucoup on technology, how teams work, and what AI is changing.';
 const { title, description } = Astro.props;
-const pageTitle = title ? `${title} · ${siteTitle}` : `${siteTitle} · Writing`;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · Writing`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -20,7 +18,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description ?? siteDescription} />
+    <meta name="description" content={description ?? site.description} />
     <meta name="color-scheme" content="light dark" />
     <script is:inline>
       try {
@@ -30,26 +28,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
     <title>{pageTitle}</title>
     <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={title ?? siteTitle} />
-    <meta property="og:description" content={description ?? siteDescription} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description ?? site.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <link rel="alternate" type="application/rss+xml" title={`${siteTitle} RSS`} href="/index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} RSS`} href="/index.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline src="/js/site.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="shell">
-      <Sidebar />
-      <div class="content">
-        <main id="main">
-          <slot />
-        </main>
-        <SiteFooter />
-      </div>
+    <div class="masthead">
+      <SiteHeader />
+      <slot name="hero" />
     </div>
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
     <slot name="scripts" />
   </body>
 </html>

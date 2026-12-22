@@ -1,0 +1,27 @@
+---
+import { site } from '../site';
+
+const nav = [
+  { name: 'Writing', url: '/posts/' },
+  { name: 'Talks & courses', url: '/talks-and-courses/' },
+  { name: 'About', url: '/about/' },
+  { name: 'Search', url: '/search/' },
+];
+
+const path = Astro.url.pathname;
+const current = (url: string) =>
+  url === '/posts/'
+    ? path === '/' || path.startsWith('/posts/') || path.startsWith('/topics/')
+    : path.startsWith(url);
+---
+<header class="site-header wrap">
+  <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
+    <span class="brand-dot" aria-hidden="true"></span>{site.name}
+  </a>
+  <nav class="site-nav" aria-label="Primary navigation">
+    {nav.map((item) => (
+      <a href={item.url} aria-current={current(item.url) ? 'page' : undefined}>{item.name}</a>
+    ))}
+    <a class="button button-solid" href="/subscribe/" aria-current={path.startsWith('/subscribe/') ? 'page' : undefined}>Subscribe</a>
+  </nav>
+</header>

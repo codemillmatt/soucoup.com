@@ -1,5 +1,4 @@
 ---
-layout: ../layouts/PageLayout.astro
 title: "About Matt"
 description: "Meet Matt Soucoup: .NET developer advocate at Microsoft, Pluralsight author, and speaker."
 ---

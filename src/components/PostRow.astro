@@ -5,18 +5,15 @@ interface Props {
   post: Post;
 }
 const { post } = Astro.props;
+const tag = post.data.tags[0];
 ---
-<li>
-  <article class="entry">
-    <p class="entry-date"><time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time></p>
-    <div class="entry-body">
-      <h3 class="entry-title"><a href={postUrl(post)}>{post.data.title}</a></h3>
-      <p class="entry-deck">{deck(post)}</p>
-      {post.data.tags.length > 0 && (
-        <p class="entry-tags">
-          {post.data.tags.map((tag) => <a href={topicUrl(tag)}>{tag}</a>)}
-        </p>
-      )}
-    </div>
-  </article>
+<li class="post-row">
+  <div class="post-row-main">
+    <a class="post-row-title" href={postUrl(post)}>{post.data.title}</a>
+    <p class="post-row-deck">{deck(post)}</p>
+  </div>
+  <div class="post-row-meta">
+    {tag && <a class="chip" href={topicUrl(tag)}>{tag}</a>}
+    <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+  </div>
 </li>

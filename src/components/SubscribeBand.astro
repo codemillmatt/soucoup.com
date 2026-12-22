@@ -1,0 +1,15 @@
+---
+// Email sign-up isn't set up yet, so this points to RSS and the Subscribe page
+// instead of showing a form that does nothing. Swap in a Buttondown form later.
+import { site } from '../site';
+---
+<section class="subscribe-band">
+  <div class="subscribe-copy">
+    <h2>New essays, as they’re published.</h2>
+    <p>Follow along with RSS. Email sign-up is coming.</p>
+  </div>
+  <div class="subscribe-actions">
+    <a class="button button-accent" href={site.links.rss}>Get the RSS feed</a>
+    <a class="button button-outline-light" href="/subscribe/">Other ways to follow</a>
+  </div>
+</section>

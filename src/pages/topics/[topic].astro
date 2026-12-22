@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostRow from '../../components/PostRow.astro';
-import { getPosts, getTopics, topicSlug, type Post } from '../../lib/posts';
+import { getPosts, getTopics, topicSlug, topicUrl, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -17,13 +17,23 @@ interface Props {
   posts: Post[];
 }
 const { name, posts } = Astro.props;
+const topics = await getTopics();
+const here = topicUrl(name);
 ---
 <BaseLayout title={name} description={`Posts about ${name}.`}>
-  <section class="page-intro">
-    <p class="kicker">Topic</p>
-    <h1 class="page-title">{name}</h1>
+  <section class="home-section page-list wrap">
+    <div class="page-intro">
+      <p class="kicker">Topic</p>
+      <h1 class="page-title">{name}</h1>
+    </div>
+    <nav class="pills" aria-label="Topics">
+      <a class="pill" href="/posts/">All</a>
+      {topics.map((topic) => (
+        <a class="pill" href={topicUrl(topic.name)} aria-current={topicUrl(topic.name) === here ? 'page' : undefined}>{topic.name}</a>
+      ))}
+    </nav>
+    <ul class="post-list">
+      {posts.map((post) => <PostRow post={post} />)}
+    </ul>
   </section>
-  <ol class="entry-list">
-    {posts.map((post) => <PostRow post={post} />)}
-  </ol>
 </BaseLayout>

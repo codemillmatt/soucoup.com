@@ -1,0 +1,18 @@
+---
+import { site } from '../site';
+---
+<section class="talks-band">
+  <div class="band-head">
+    <h2>Talks &amp; courses</h2>
+    <a href="/talks-and-courses/">See everything <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="grid-3">
+    {site.talks.map((item) => (
+      <a class="talk-tile" href={item.url}>
+        <span class="chip">{item.kind}</span>
+        <span class="talk-title">{item.title}</span>
+        <span class="talk-detail">{item.detail}</span>
+      </a>
+    ))}
+  </div>
+</section>

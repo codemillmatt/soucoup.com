@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import TalksBand from '../components/TalksBand.astro';
+// The About text itself is Markdown, so it's easy to edit: src/pages/_about.md
+import { Content, frontmatter } from './_about.md';
+---
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <section class="hero about-hero wrap" slot="hero">
+    <div class="hero-copy">
+      <h1 class="page-title">About</h1>
+      <div class="prose"><Content /></div>
+    </div>
+    <div class="hero-photo"><Photo size="hero" /></div>
+  </section>
+  <div class="band-wrap wrap"><TalksBand /></div>
+</BaseLayout>

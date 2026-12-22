@@ -1,0 +1,14 @@
+---
+// Matt's photo, or an "MS" monogram until a headshot is added in src/site.ts.
+import { site } from '../site';
+
+interface Props {
+  size: 'hero' | 'small' | 'medium';
+}
+const { size } = Astro.props;
+---
+{site.headshot ? (
+  <img class={`photo photo-${size}`} src={site.headshot} alt={size === 'hero' ? site.name : ''} />
+) : (
+  <div class={`photo photo-${size} photo-monogram`} aria-hidden="true">MS</div>
+)}

@@ -1,38 +1,61 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostRow from '../components/PostRow.astro';
-import { getPosts, deck, formatDate, hasMore, isoDate, postUrl, readingTime, topicUrl } from '../lib/posts';
+import PostCard from '../components/PostCard.astro';
+import Photo from '../components/Photo.astro';
+import TalksBand from '../components/TalksBand.astro';
+import SubscribeBand from '../components/SubscribeBand.astro';
+import { getPosts, getTopics, postUrl, topicUrl } from '../lib/posts';
 
 const posts = await getPosts();
-const [latest, ...earlier] = posts;
+const topics = await getTopics();
+const latest = posts[0];
+// "Start here" shows once there are three posts to pick from.
+const picks = posts.length >= 3 ? posts.slice(0, 3) : [];
 ---
 <BaseLayout>
-  {latest ? (
-    <>
-      <h2 class="label">Latest</h2>
-      <article class="lead">
-        <h1 class="lead-title"><a href={postUrl(latest)}>{latest.data.title}</a></h1>
-        <p class="lead-deck">{deck(latest)}</p>
-        <p class="meta">
-          {latest.data.tags[0] && <><a class="tag-link" href={topicUrl(latest.data.tags[0])}>{latest.data.tags[0]}</a> · </>}
-          <time datetime={isoDate(latest.data.date)}>{formatDate(latest.data.date)}</time> · {readingTime(latest)} min read
-        </p>
-        {hasMore(latest) && <a class="continue" href={postUrl(latest)}>Read the post <span aria-hidden="true">→</span></a>}
-      </article>
-    </>
-  ) : (
-    <section class="page-intro">
-      <h1 class="page-title">Writing</h1>
-      <p>No posts yet.</p>
+  <section class="hero wrap" slot="hero">
+    <div class="hero-copy">
+      <p class="hero-hello">Hi, I’m Matt.</p>
+      <h1 class="hero-title">I write about leading teams, developer relations, and <span class="marker">the AI shift</span>.</h1>
+      <p class="hero-deck">Essays on how tech work is changing, and what it asks of the people doing it.</p>
+      <div class="hero-actions">
+        {latest && <a class="button button-solid" href={postUrl(latest)}>Read the latest</a>}
+        <a class="button button-outline" href="/about/">More about me</a>
+      </div>
+    </div>
+    <div class="hero-photo"><Photo size="hero" /></div>
+  </section>
+
+  {picks.length > 0 && (
+    <section class="home-section wrap">
+      <h2 class="section-title">Start here</h2>
+      <div class="grid-3">
+        {picks.map((post, index) => <PostCard post={post} number={index + 1} />)}
+      </div>
     </section>
   )}
-  {earlier.length > 0 && (
-    <section>
-      <h2 class="label section-label">Earlier</h2>
-      <ol class="entry-list">
-        {earlier.slice(0, 8).map((post) => <PostRow post={post} />)}
-      </ol>
-      {earlier.length > 8 && <p><a class="inline-link" href="/posts/">All writing</a></p>}
-    </section>
-  )}
+
+  <section class="home-section wrap">
+    <div class="list-head">
+      <h2 class="section-title">Latest writing</h2>
+      {topics.length > 0 && (
+        <nav class="pills" aria-label="Topics">
+          <a class="pill" href="/posts/" aria-current="page">All</a>
+          {topics.map((topic) => <a class="pill" href={topicUrl(topic.name)}>{topic.name}</a>)}
+        </nav>
+      )}
+    </div>
+    {posts.length > 0 ? (
+      <ul class="post-list">
+        {posts.slice(0, 8).map((post) => <PostRow post={post} />)}
+      </ul>
+    ) : (
+      <p class="empty-note">The first essay is on its way.</p>
+    )}
+    {posts.length > 8 && <p><a class="inline-link" href="/posts/">All writing</a></p>}
+  </section>
+
+  <div class="band-wrap wrap"><TalksBand /></div>
+  <div class="band-wrap wrap"><SubscribeBand /></div>
 </BaseLayout>

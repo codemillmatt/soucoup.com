@@ -2,21 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Search" description="Search Matt Soucoup’s writing.">
-  <section class="page-intro">
-    <h1 class="page-title">Search</h1>
-    <p>Find an idea, or the thing you almost remember reading.</p>
-  </section>
-  <section class="search-panel" data-site-search data-index-url="/index.json">
-    <form role="search" data-search-form>
-      <label for="site-search-input">Search writing</label>
-      <div class="search-controls">
-        <input id="site-search-input" name="q" type="search" autocomplete="off" placeholder="Try “teams” or “agents”" />
-        <button type="submit">Search</button>
-      </div>
-    </form>
-    <p class="search-status" data-search-status role="status" aria-live="polite">Search is ready.</p>
-    <ol class="entry-list search-results" data-search-results></ol>
-    <button class="retry-button" type="button" data-search-retry hidden>Try loading the index again</button>
+  <section class="article">
+    <div class="page-intro">
+      <h1 class="page-title">Search</h1>
+      <p>Find an idea, or the thing you almost remember reading.</p>
+    </div>
+    <div class="search-panel" data-site-search data-index-url="/index.json">
+      <form role="search" data-search-form>
+        <label for="site-search-input">Search writing</label>
+        <div class="search-controls">
+          <input id="site-search-input" name="q" type="search" autocomplete="off" placeholder="Try “teams” or “agents”" />
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <p class="search-status" data-search-status role="status" aria-live="polite">Search is ready.</p>
+      <ol class="search-results" data-search-results></ol>
+      <button class="retry-button" type="button" data-search-retry hidden>Try loading the index again</button>
+    </div>
   </section>
   <script is:inline slot="scripts" src="/js/search.js" defer></script>
 </BaseLayout>

@@ -1,21 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostRow from '../../components/PostRow.astro';
-import { getPosts } from '../../lib/posts';
+import { getPosts, getTopics, topicUrl } from '../../lib/posts';
 
 const posts = await getPosts();
-const intro = 'Commentary, management and AI, filed where you can find them again.';
+const topics = await getTopics();
+const intro = 'Essays on leading teams, developer relations, and the AI shift.';
 ---
 <BaseLayout title="Writing" description={intro}>
-  <section class="page-intro">
-    <h1 class="page-title">Writing</h1>
-    <p>{intro}</p>
+  <section class="home-section page-list wrap">
+    <div class="page-intro">
+      <h1 class="page-title">Writing</h1>
+      <p>{intro}</p>
+    </div>
+    {topics.length > 0 && (
+      <nav class="pills" aria-label="Topics">
+        <a class="pill" href="/posts/" aria-current="page">All</a>
+        {topics.map((topic) => <a class="pill" href={topicUrl(topic.name)}>{topic.name}</a>)}
+      </nav>
+    )}
+    {posts.length > 0 ? (
+      <ul class="post-list">
+        {posts.map((post) => <PostRow post={post} />)}
+      </ul>
+    ) : (
+      <p class="empty-note">The first essay is on its way.</p>
+    )}
   </section>
-  {posts.length > 0 ? (
-    <ol class="entry-list">
-      {posts.map((post) => <PostRow post={post} />)}
-    </ol>
-  ) : (
-    <p class="empty-note">No posts yet.</p>
-  )}
 </BaseLayout>

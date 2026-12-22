@@ -36,14 +36,15 @@ The rest of the post.
 
 - `draft: true` keeps a post off the live site. Remove it, or set it to `false`, to publish.
 - Text before `<!--more-->` is the summary used in the RSS feed and search. Without it, the first 70 words are used.
-- Each tag gets its own topic page and shows in the sidebar with a post count.
+- Each tag gets its own topic page and a filter pill on the home page.
 - `headerSketch: "images/notebook-sketch.svg"` adds a decorative image under the title (optional).
 
 ## Where things live
 
 - `src/styles/theme.css`: the whole look (colors, type, layout). Swap this file to change designs.
-- `src/layouts/`, `src/components/`: page structure (sidebar, footer, post list).
-- `src/pages/`: routes, plus the About, Talks & courses and Subscribe pages as Markdown.
+- `src/site.ts`: name, links, headshot and the Talks & courses tiles.
+- `src/layouts/`, `src/components/`: page structure (header, hero, post list, bands, footer).
+- `src/pages/`: routes. About text is in `src/pages/_about.md`; Talks & courses and Subscribe are Markdown pages.
 - `src/pages/index.xml.ts`: the RSS feed, kept at `/index.xml` for existing subscribers.
 - `src/pages/index.json.ts`: the search index read by `public/js/search.js`.
 - `public/_redirects`: old Hugo addresses (`/talks/`, `/courses/`) sent to their new home.

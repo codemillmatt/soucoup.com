@@ -1,0 +1,16 @@
+---
+import { deck, postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  number: number;
+}
+const { post, number } = Astro.props;
+const tag = post.data.tags[0];
+---
+<a class="post-card" href={postUrl(post)}>
+  <span class="post-card-number">{String(number).padStart(2, '0')}</span>
+  <h3>{post.data.title}</h3>
+  <p>{deck(post)}</p>
+  {tag && <span class="chip">{tag}</span>}
+</a>
