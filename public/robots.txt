@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soucoup.com/sitemap-index.xml
