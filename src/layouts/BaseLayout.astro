@@ -20,6 +20,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? site.description} />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       try {
         const theme = localStorage.getItem('reading-theme');
